@@ -1,0 +1,94 @@
+@page "/edit-service/{Id:int}"
+@using LocalServicesApp.Shared
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+<PageTitle>Edit Service Provider</PageTitle>
+
+@if (serviceProvider == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <h1>Edit Service Provider</h1>
+
+    <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" class="form-control" @bind="serviceProvider.Name" />
+    </div>
+
+    <div class="form-group">
+        <label for="category">Category:</label>
+        <select id="category" class="form-control" @bind="serviceProvider.Category">
+            <option value="">Select a category...</option>
+            <option value="Plumber">Plumber</option>
+            <option value="Electrician">Electrician</option>
+            <option value="Landscaper">Landscaper</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="phone">Phone:</label>
+        <input type="text" id="phone" class="form-control" @bind="serviceProvider.Phone" />
+    </div>
+
+    <div class="form-group">
+        <label for="location">Location:</label>
+        <input type="text" id="location" class="form-control" @bind="serviceProvider.Location" />
+    </div>
+
+    <div class="form-group">
+        <label for="rating">Rating:</label>
+        <input type="number" id="rating" class="form-control" @bind="serviceProvider.Rating" min="0" max="5" step="0.1" />
+    </div>
+
+    <button class="btn btn-primary" @onclick="HandleSubmit">Update</button>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private ServiceProvider? serviceProvider;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadServiceProvider();
+    }
+
+    private async Task LoadServiceProvider()
+    {
+        try
+        {
+            serviceProvider = await Http.GetFromJsonAsync<ServiceProvider>($"api/ServiceProviders/{Id}");
+            if (serviceProvider == null)
+            {
+                Navigation.NavigateTo("/services");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading service provider: {ex.Message}");
+            Navigation.NavigateTo("/services");
+        }
+    }
+
+    private async Task HandleSubmit()
+    {
+        if (serviceProvider == null) return;
+        
+        try
+        {
+            var response = await Http.PutAsJsonAsync($"api/ServiceProviders/{Id}", serviceProvider);
+            if (response.IsSuccessStatusCode)
+            {
+                Navigation.NavigateTo("/services");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Exception: {ex.Message}");
+        }
+    }
+} 

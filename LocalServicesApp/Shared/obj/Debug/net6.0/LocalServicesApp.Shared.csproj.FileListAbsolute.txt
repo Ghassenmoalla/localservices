@@ -1,0 +1,11 @@
+C:\Users\gmoalla_mantu\Desktop\localservices\LocalServicesApp\Shared\bin\Debug\net6.0\LocalServicesApp.Shared.deps.json
+C:\Users\gmoalla_mantu\Desktop\localservices\LocalServicesApp\Shared\bin\Debug\net6.0\LocalServicesApp.Shared.dll
+C:\Users\gmoalla_mantu\Desktop\localservices\LocalServicesApp\Shared\bin\Debug\net6.0\LocalServicesApp.Shared.pdb
+C:\Users\gmoalla_mantu\Desktop\localservices\LocalServicesApp\Shared\obj\Debug\net6.0\LocalServicesApp.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gmoalla_mantu\Desktop\localservices\LocalServicesApp\Shared\obj\Debug\net6.0\LocalServicesApp.Shared.AssemblyInfoInputs.cache
+C:\Users\gmoalla_mantu\Desktop\localservices\LocalServicesApp\Shared\obj\Debug\net6.0\LocalServicesApp.Shared.AssemblyInfo.cs
+C:\Users\gmoalla_mantu\Desktop\localservices\LocalServicesApp\Shared\obj\Debug\net6.0\LocalServicesApp.Shared.csproj.CoreCompileInputs.cache
+C:\Users\gmoalla_mantu\Desktop\localservices\LocalServicesApp\Shared\obj\Debug\net6.0\LocalServicesApp.Shared.dll
+C:\Users\gmoalla_mantu\Desktop\localservices\LocalServicesApp\Shared\obj\Debug\net6.0\refint\LocalServicesApp.Shared.dll
+C:\Users\gmoalla_mantu\Desktop\localservices\LocalServicesApp\Shared\obj\Debug\net6.0\LocalServicesApp.Shared.pdb
+C:\Users\gmoalla_mantu\Desktop\localservices\LocalServicesApp\Shared\obj\Debug\net6.0\ref\LocalServicesApp.Shared.dll
